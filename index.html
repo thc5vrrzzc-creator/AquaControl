@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AquaControl">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AquaControl</title>
+<style>
+:root{--bg:#061311;--card:#0b211e;--card2:#102a26;--line:#1a3b35;--text:#f1fff9;--muted:#9bb8ae;--green:#55e89b;--cyan:#52d8e8;--danger:#ff6f7d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#123c34 0,#061311 48%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;min-height:100vh}
+.app{max-width:680px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand{font-size:30px;font-weight:850;letter-spacing:-1px}.sub{color:var(--cyan);margin-top:2px}.pill{border:1px solid var(--line);background:#0a211e;border-radius:999px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.hero{margin-top:18px;height:170px;border:1px solid #19443a;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(180deg,#0b302a,#061311)}
+.hero:before{content:"";position:absolute;inset:auto 0 0;height:70%;background:linear-gradient(160deg,transparent 35%,#164a35 36%,#0b3327 55%,#071b16 56%);opacity:.9}
+.plant{position:absolute;bottom:8px;width:10px;border-radius:100% 0 100% 0;background:#3e9f5e;transform:rotate(-18deg);opacity:.85}.p1{left:18%;height:95px}.p2{left:27%;height:125px}.p3{left:72%;height:110px}.p4{left:82%;height:80px}
+.fish{position:absolute;top:55px;left:55%;font-size:30px;filter:drop-shadow(0 3px 5px #000)}.bubble{position:absolute;border:1px solid #79e9ef;border-radius:50%;width:7px;height:7px;animation:up 4s infinite;opacity:.75}.b1{left:48%;bottom:25px}.b2{left:51%;bottom:30px;animation-delay:1s}.b3{left:54%;bottom:25px;animation-delay:2s}@keyframes up{to{transform:translateY(-120px);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.metric{background:rgba(16,42,38,.85);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center}.metric b{display:block;font-size:18px}.metric span{font-size:11px;color:var(--muted)}
+.section{margin-top:22px}.section h2{font-size:18px;margin:0 0 10px}.row{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);background:rgba(11,33,30,.88);border-radius:18px;margin-bottom:8px}.icon{width:42px;height:42px;border-radius:14px;background:#12352e;display:grid;place-items:center;font-size:21px}.grow{flex:1;min-width:0}.name{font-weight:750}.small{font-size:12px;color:var(--muted);margin-top:3px}.switch{appearance:none;border:0;background:#27423b;width:54px;height:31px;border-radius:999px;padding:3px;position:relative}.switch:before{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;background:#d8e8e3;border-radius:50%;transition:.18s}.switch.on{background:var(--green)}.switch.on:before{transform:translateX(23px)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#102a26;color:var(--text);padding:12px 15px;border-radius:14px;font-weight:700}.btn.primary{background:var(--green);color:#062018;border-color:var(--green)}.btn.danger{color:#ffdce0}
+.schedule{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.time{font-weight:800;font-variant-numeric:tabular-nums}.tag{margin-left:auto;color:var(--green);font-size:12px}
+.barwrap{height:100px;display:flex;align-items:end;gap:5px;padding-top:8px}.bar{flex:1;background:linear-gradient(#55e89b,#1f8060);border-radius:5px 5px 2px 2px;min-height:8px}
+.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:10px}.status{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.nav button{border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:14px}.nav button.active{color:var(--green);background:#0b211e}.view{display:none}.view.active{display:block}
+input[type=text],input[type=password]{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#071815;color:var(--text);font-size:16px;margin:6px 0 10px}.help{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,1fr)}.hero{height:145px}.brand{font-size:27px}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="header"><div><div class="brand">AQUACONTROL</div><div class="sub">Pilote ton aquarium</div></div><div id="connection" class="pill">● Local</div></div>
+
+<section id="home" class="view active">
+<div class="hero"><div class="fish">🐟</div><div class="plant p1"></div><div class="plant p2"></div><div class="plant p3"></div><div class="plant p4"></div><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></div>
+<div class="grid"><div class="metric"><b id="active">0/4</b><span>actifs</span></div><div class="metric"><b id="co2">OFF</b><span>CO₂</span></div><div class="metric"><b id="lights">0/3</b><span>éclairages</span></div><div class="metric"><b>OK</b><span>aquarium</span></div></div>
+<div class="section"><h2>Mes équipements</h2><div id="devices"></div></div>
+<div class="actions"><button class="btn primary" id="allOn">Tout allumer</button><button class="btn danger" id="allOff">Tout éteindre</button></div>
+<div class="status" id="status">Mode local : les boutons fonctionnent dans l'interface.</div>
+</section>
+
+<section id="scheduleView" class="view"><div class="section"><h2>Programme du jour</h2><div id="schedule"></div><button class="btn primary" id="addSchedule">+ Ajouter</button></div></section>
+
+<section id="statsView" class="view"><div class="section"><h2>Statistiques</h2><div class="row"><div class="grow"><div class="name">Consommation simulée</div><div class="small">Les vraies données seront ajoutées avec Home Assistant.</div></div><b>0,42 kWh</b></div><div class="barwrap" id="bars"></div><p class="note">Home Assistant expose une API REST avec authentification Bearer et permet de commander des entités switch via <code>switch.turn_on</code> / <code>switch.turn_off</code>. citeturn0search1turn0search3</p></div></section>
+
+<section id="settingsView" class="view"><div class="section"><h2>Connexion Home Assistant</h2><div class="row" style="display:block"><label class="small">URL Home Assistant</label><input id="haUrl" type="text" placeholder="https://ha.mondomaine.fr"><label class="small">Jeton Long-Lived Access Token</label><input id="haToken" type="password" placeholder="Coller le jeton"><button class="btn primary" id="save">Enregistrer</button><p class="help">Pour le contrôle réel à distance, on branchera les 4 entités Home Assistant correspondant à tes prises. L'API Home Assistant utilise un jeton Bearer. citeturn0search1</p></div></div></section>
+
+<nav class="nav"><button class="active" data-tab="home">🌿<br>Accueil</button><button data-tab="scheduleView">⏰<br>Programme</button><button data-tab="statsView">📊<br>Stats</button><button data-tab="settingsView">⚙️<br>Réglages</button></nav>
+</main>
+<script>
+const devices=[
+{id:'l1',name:'Éclairage 1',sub:'Plantes',icon:'💡',on:true},
+{id:'l2',name:'Éclairage 2',sub:'Rouges',icon:'💡',on:true},
+{id:'l3',name:'Éclairage 3',sub:'Ambiance',icon:'💡',on:false},
+{id:'c',name:'CO₂',sub:'Injection',icon:'🫧',on:true}
+];
+let schedules=[['08:00','Éclairage 1','ON'],['10:00','CO₂','ON'],['18:00','Éclairage 2','ON'],['20:00','Éclairage 3','ON']];
+
+function render(){
+ const el=document.getElementById('devices');
+ el.innerHTML=devices.map(d=>`<div class="row"><div class="icon">${d.icon}</div><div class="grow"><div class="name">${d.name}</div><div class="small">${d.sub} · ${d.on?'ACTIF':'ARRÊTÉ'}</div></div><button class="switch ${d.on?'on':''}" data-id="${d.id}" aria-label="Basculer ${d.name}"></button></div>`).join('');
+ document.querySelectorAll('.switch').forEach(b=>b.onclick=()=>{const d=devices.find(x=>x.id===b.dataset.id);d.on=!d.on;document.getElementById('status').textContent=`${d.name} : ${d.on?'allumé':'éteint'} (mode local)`;render()});
+ document.getElementById('active').textContent=`${devices.filter(d=>d.on).length}/4`;
+ document.getElementById('co2').textContent=devices[3].on?'ON':'OFF';
+ document.getElementById('lights').textContent=`${devices.slice(0,3).filter(d=>d.on).length}/3`;
+ document.getElementById('schedule').innerHTML=schedules.map((s,i)=>`<div class="schedule"><span class="time">${s[0]}</span><span>${s[1]}</span><span class="tag">${s[2]}</span></div>`).join('');
+}
+document.getElementById('allOn').onclick=()=>{devices.forEach(d=>d.on=true);document.getElementById('status').textContent='Tout est allumé (mode local).';render()};
+document.getElementById('allOff').onclick=()=>{devices.forEach(d=>d.on=false);document.getElementById('status').textContent='Tout est éteint (mode local).';render()};
+document.getElementById('addSchedule').onclick=()=>{const t=prompt('Heure (HH:MM)','21:00');if(!t||!/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(t))return;const n=prompt('Équipement','Éclairage 1');if(!n)return;schedules.push([t,n,'ON']);render()};
+document.getElementById('save').onclick=()=>{localStorage.setItem('haUrl',document.getElementById('haUrl').value);document.getElementById('connection').textContent='● Configuré';document.getElementById('status').textContent='Configuration enregistrée. La connexion réelle sera activée après liaison Home Assistant.'};
+const saved=localStorage.getItem('haUrl');if(saved)document.getElementById('haUrl').value=saved;
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active')});
+document.getElementById('bars').innerHTML=[35,50,42,68,55,82,61,48,72,58,40,65].map(h=>`<div class="bar" style="height:${h}%"></div>`).join('');
+render();
+</script>
+</body></html>
